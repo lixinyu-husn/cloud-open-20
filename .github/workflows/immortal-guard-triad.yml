@@ -1,11 +1,11 @@
-name: Immortal Guardian Triad B04 (3 guardians, basket-isolated, cross-triangle repair)
+name: Immortal Guardian Triad B20 (3 guardians, basket-isolated, cross-triangle repair)
 
 on:
   push:
     paths:
       - 'state/guardian_trigger/**'
   schedule:
-    - cron: '9,29,49 * * * *'
+    - cron: '57,17,37 * * * *'
   workflow_dispatch:
     inputs:
       reason:
@@ -18,27 +18,12 @@ permissions:
   actions: write
 
 concurrency:
-  group: immortal-guard-triad-B04
+  group: immortal-guard-triad-B20
   cancel-in-progress: false
 
 jobs:
   guardian_a:
     name: 'Guardian A (ubuntu)'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Guard all keepalive projects + triad siblings + cross-triangle repair
-        env:
-          GUARDIAN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python guardian_triad.py --basket B04 --role A --source cloud
-
-  guardian_b:
-    name: 'Guardian B (ubuntu-24.04)'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -50,10 +35,10 @@ jobs:
         env:
           GUARDIAN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python guardian_triad.py --basket B04 --role B --source cloud
+        run: python guardian_triad.py --basket B20 --role A --source cloud
 
-  guardian_c:
-    name: 'Guardian C (macos)'
+  guardian_b:
+    name: 'Guardian B (ubuntu)'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -65,4 +50,19 @@ jobs:
         env:
           GUARDIAN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python guardian_triad.py --basket B04 --role C --source cloud
+        run: python guardian_triad.py --basket B20 --role B --source cloud
+
+  guardian_c:
+    name: 'Guardian C (ubuntu)'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Guard all keepalive projects + triad siblings + cross-triangle repair
+        env:
+          GUARDIAN_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python guardian_triad.py --basket B20 --role C --source cloud
