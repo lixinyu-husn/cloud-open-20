@@ -1,0 +1,21 @@
+{
+  "key_id": "K38",
+  "generation": 1,
+  "salt": "63228b584082bdc1e968d420d3bd8287",
+  "owner_name": "wxl",
+  "owner_uid": "d1fff612-937d-4b03-b6d0-eb0bfb0ad8f5",
+  "base_fp": "cebfb0573447",
+  "server_repo": "lixinyu-husn/cloud-open-20",
+  "envelope": "keys/K38-gen1.enc",
+  "cron": "37 */2 * * *",
+  "concurrency_group": "eternal-K38",
+  "triad_group": "T13",
+  "triad_role": "B",
+  "peers": [
+    "K37",
+    "K39",
+    "K49",
+    "K50"
+  ],
+  "credential_status": "active"
+}
